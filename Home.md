@@ -1,0 +1,399 @@
+1.Check if the person is eligible to vote
+
+#include<stdio.h>
+
+main()
+
+{
+int age;
+
+printf("enter the age\n");
+
+scanf("%d", &age);
+
+if(age>=18)
+{
+
+printf("the person is eligible for voting");
+
+}
+
+}
+
+2.Find the area of the circle
+
+#include<stdio.h>
+main()
+
+{
+
+float radius,area;
+
+printf("enter the values of radius\n");
+
+scanf("%f",&radius);
+
+area=3.14*pow(radius,2);
+
+printf("area of circle = %f",area);
+
+}
+3.Check if the number is divisible by 3 and 5
+
+#include<stdio.h>
+
+main()
+
+{
+
+int num;
+
+printf("enter a number\n");
+
+scanf("%d",&num);
+
+if(num%3==0&&num%5==0)
+
+{
+
+printf("%d is divisible by both 3 and 5",num);
+
+}
+
+else
+
+{
+
+printf("%d is not divisible by both 3 and 5",num);
+
+}
+
+}
+
+4.Check if the number is even and positive
+
+#include<stdio.h>
+
+main()
+{
+
+int num;
+
+printf("enter a number\n");
+
+scanf("%d",&num);
+
+if(num>=0&&num%2==0)
+
+{
+
+printf("the number is even and positive");
+
+}
+
+else
+
+printf("the number is odd and negative");
+
+}
+
+5.Find if the number is armstrong number or not
+
+#include<stdio.h>
+
+main()
+
+{
+
+void armstrong(int n);
+
+int n;
+
+printf("enter a number");
+
+scanf("%d",&n);
+
+armstrong(n);
+
+}
+
+void armstrong(int n)
+
+{
+
+int dig,s=0,t=n;
+
+while(n!=0)
+
+{
+
+dig=n%10;
+
+s=s+dig*dig*dig;
+
+n=n/10;
+
+}
+
+if(t==s)
+
+{printf("the number is armstrong");}
+
+else
+
+{
+
+printf("the number is not armstrong");
+
+}
+
+}
+
+6.Find the average marks of the class
+
+#include<stdio.h>
+
+main()
+
+{
+
+int n;
+
+float avg;
+
+float cls_avg(int n);
+
+printf("enter the number of students\n");
+
+scanf("%d",&n);
+
+avg=cls_avg(n);
+
+printf("average marks=%d",avg);
+
+}
+
+float cls_avg(int n)
+
+{
+
+int i,sum=0,marks;
+
+float average;
+
+for(i=1;i<=n;i++)
+
+{
+
+printf("enter marks\n");
+
+scanf("%d",&marks);
+
+sum=sum+i;
+
+}
+
+average=(float)sum/n;
+
+return(average);
+
+}
+
+7.Calculator
+
+#include<stdio.h>
+
+main()
+
+{
+
+int n1,n2,ch,sum,sub,mul,div;
+
+printf("enter n1,n2,choice\n");
+
+scanf("%d%d%d",&n1,&n2,&ch);
+
+if(ch==1)
+
+{
+
+sum=n1+n1;
+
+printf("sum=%d\n",sum);
+
+}
+
+else if (ch==2)
+
+{
+
+sub=n1-n2;
+
+printf("sub=%d\n",sub);
+
+}
+
+else if (ch==3)
+
+{
+
+mul=n1*n2;
+
+printf("product=%d\n",mul);
+
+}
+
+else if (ch==4)
+
+{
+
+div=n1/n2;
+
+printf("div=%d\n",div);
+
+}
+
+else
+
+{
+
+printf("invalid choice");
+
+}
+
+}
+
+8.Find the factorial of the number
+
+#include<stdio.h>
+
+main()
+
+{
+
+int i,n,p=1;
+
+printf("enter the number\n");
+
+scanf("%d",&n);
+
+i=1;
+
+while(i<=n)
+
+{
+
+p=p*1;
+
+}
+
+printf("the factorial of number is =%d",p)
+
+}
+
+9.Fibonacci
+
+#include<stdio.h>
+
+main()
+
+{
+
+int i,f1=0,f2=1,f3,n;
+
+printf("enter the number\n");
+
+scanf("%d",&n);
+
+if(n==1)
+
+{
+
+printf("%d",f1);
+
+}
+
+else if(n==2)
+
+{
+
+printf("%d %d ",f1,f2);
+
+}
+
+else
+
+{
+
+    printf("%d %d ",f1,f2);
+
+i=3;
+
+while(i<=n){
+
+f3=f1+f2;
+
+printf("%d",f3);
+
+f1=f2;
+
+f2=f3;
+
+i++;
+
+}
+
+}
+
+}
+
+10.Check if the number is palindromic number
+
+#include<stdio.h>
+
+main()
+
+{
+
+void palindrome(int n);
+
+int r ,n;
+
+printf("enter a number");
+
+scanf("%d",&n);
+
+palindrome( n);
+
+}
+
+void palindrome(int n)
+
+{
+
+int dig,rev=0,t=n;
+
+while(n!=0)
+
+{
+
+dig=n%10;
+
+rev=rev*10+dig;
+
+n=n/10;
+
+}
+
+if(rev==t)
+
+printf("the number is palindrome");
+
+else
+
+printf("the number is not palindrome");
+
+}
+
+
+

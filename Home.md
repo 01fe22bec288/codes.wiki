@@ -411,25 +411,25 @@ printf("the number is not palindrome");
 
 int n;
 
-     scanf("%d",&n);
+scanf("%d",&n);
 
-     void harmonic(int n);
+void harmonic(int n);
 
-     if(n>0)
+if(n>0)
 
-     {
+{
 
-         harmonic(n);
+harmonic(n);
 
-     }
+}
 
-     else
+else
 
-     {
+{
 
-         printf("Invalid input");
+printf("Invalid input");
 
-     }
+}
 
 }
 
@@ -437,19 +437,18 @@ void harmonic(int n)
 
 {
 
-    double i;
+double i;
 
-    double sum=0;
+double sum=0;
 
-    for(i=1;i<=n;i++);
+for(i=1;i<=n;i++);
 
-    {
-        sum=sum+(1/i);
+{
+sum=sum+(1/i);
 
+}
 
-    }
-
-    printf("Harmonic progression is %lf",sum);
+printf("Harmonic progression is %lf",sum);
 
 }
 
@@ -461,19 +460,19 @@ void read_print(int n)
 
 {
 
-    int x[n];
+int x[n];
 
-    int i;
+int i;
 
-    printf("enter the element of array\n");
+printf("enter the element of array\n");
 
-    for(i=0;i<n;i++)
+for(i=0;i<n;i++)
 
-        scanf("%d",&x[i]);
+scanf("%d",&x[i]);
 
-    for(i=0;i<n;i++)
+for(i=0;i<n;i++)
 
-        printf("%d",x[i]);
+printf("%d",x[i]);
 
 }
 
@@ -481,17 +480,17 @@ int main()
 
 {
 
-    int n,i;
+int n,i;
 
-    int x[i];
+int x[i];
 
-    printf("enter the limit\n");
+printf("enter the limit\n");
 
-    scanf("%d",x[i]);
+scanf("%d",x[i]);
 
-    read_print(n);
+read_print(n);
 
-    return 0;
+return 0;
 
 }
 
@@ -505,35 +504,35 @@ main()
 
 {
 
-   int n;
+int n;
 
-   void read_array(int n);
+void read_array(int n);
 
-   void display_array(int n);
+void display_array(int n);
 
-  void prime_array(int n);
+void prime_array(int n);
 
-   printf("enter how many elements\n");
+printf("enter how many elements\n");
 
-   scanf("%d",&n);
+scanf("%d",&n);
 
-   if(n>=1 && n<=50)
+if(n>=1 && n<=50)
+
+ {
+
+ read_array(n);
+
+display_array(n);
+
+prime_array(n);
+
+}
+
+else
 
    {
 
-       read_array(n);
-
-       display_array(n);
-
-       prime_array(n);
-
-   }
-
-   else
-
-   {
-
-       printf("max you can enter 50 elements\n");
+printf("max you can enter 50 elements\n");
 
    }
 
@@ -542,17 +541,16 @@ main()
  }
 
 
- void read_array(int n)
+void read_array(int n)
  
 {
 
-     for(i=0;i<n;i++)
+for(i=0;i<n;i++)
 
-      {
+{
 
-      scanf("%d",&a[i]);
-
-      }
+scanf("%d",&a[i]);
+}
 
  }
 
@@ -564,15 +562,15 @@ void display_array(int n)
 
 int j;
 
-     printf("the elements in the array are\n");
+printf("the elements in the array are\n");
 
-    for(i=0;i<n;i++)
+for(i=0;i<n;i++)
 
-     {
+{
 
-      printf("%d ",a[i]);
+printf("%d ",a[i]);
 
-     }
+}
 
 }
 
@@ -585,32 +583,208 @@ int j,prime;
 
 printf("the prime elements are\n");
 
-      for(i=0;i<n;i++)
+for(i=0;i<n;i++)
 
-      {
+{
 
-      prime=1;
+prime=1;
 
-        for(j=2;j<=a[i]/2;j++)
+for(j=2;j<=a[i]/2;j++)
 
+{
+
+if(a[i]%j==0)
+
+{
+
+prime=0;
+
+break;
+
+}
+
+}
+
+if(prime==1)
+
+printf("%d ",a[i]);
+
+}
+
+}
+
+14.find the average of the class using array
+
+#include<stdio.h>
+
+main()
+
+{
+
+int a[30][40],N,M;
+
+    void read_array(int a[30][40],int N,int M);
+
+    void display_array(int a[30][40],int N,int M);
+
+    void avg_array(int a[30][40],int N,int M);
+
+    printf("enter no of students and courses\n");
+
+    scanf("%d%d",&N,&M);
+
+    if((N>=1 && N<=30) && (M>=1 && M<=40))
+
+    {
+
+read_array(a,N,M);
+
+display_array(a,N,M);
+ 
+avg_array(a,N,M);
+ 
+   }
+ 
+   else
+ 
+       {
+ 
+printf("invalid students count/courses count\n");
+ 
+        }
+
+
+}
+
+
+
+void read_array(int a[30][40],int N,int M)
+{
+
+int i,j;
+ 
+printf("enter the marks\n");
+ 
+for(i=0;i<N;i++)
+ 
+{
+ 
+for(j=0;j<M;j++)
+ 
+{
+ 
+scanf("%d",&a[i][j]);
+ 
+}
+ 
+}
+}
+
+
+void display_array(int a[30][40],int N,int M)
+{
+     int i,j;
+     printf("the marks sheet is\n");
+     for(i=0;i<N;i++)
+     {
+         for(j=0;j<M;j++)
          {
+            printf("%d ",a[i][j]);
+         }
+        printf("\n");
+     }
+}
 
-            if(a[i]%j==0)
+void avg_array(int a[30][40],int N,int M)
 
-            {
+{
 
-            prime=0;
+int sum=0,i,j;
 
-            break;
+float avg;
 
-            }
+for(i=0;i<N;i++)
 
-      }
+{
 
-      if(prime==1)
+for(j=0;j<M;j++)
 
-      printf("%d ",a[i]);
+{
+
+sum=sum+a[i][j];
 
 }
 
 }
+
+avg=(float)sum/(N*M);
+
+ printf("average of the class=%f\n",avg);
+
+}
+
+15.Linear search in array
+#include<stdio.h>
+
+main()
+{
+    int arr[50];
+    int n,key;
+   void read_array(int arr[50],int n);
+   void display_array(int arr[50],int n);
+   void linear_search(int arr[50],int n,int key);
+
+   printf("enter no of elements in array\n");
+   scanf("%d",&n);
+   if(n>=1 && n<=50)
+   {
+        read_array(arr,n);
+        display_array(arr,n);
+        printf("enter the key to search\n");
+        scanf("%d",&key);
+        linear_search(arr,n,key);
+   }
+   else
+    {
+          printf("invalid number\n");
+    }
+}
+ void read_array(int arr[50],int n)
+ {
+ int i;
+    printf("enter array elements\n");
+    for(i=0;i<n;i++)
+    {
+       scanf("%d",&arr[i]);
+    }
+ }
+
+ void display_array(int arr[50],int n)
+ {
+ int i;
+    printf("the array elements\n");
+    for(i=0;i<n;i++)
+    {
+       printf("%d\n",arr[i]);
+    }
+ }
+
+ void linear_search(int arr[50],int n,int key)
+ {
+     int i,j,f=0,c=0;
+
+          for(i=0;i<n;i++)
+          {
+             if(arr[i]==key)
+             {
+
+               f=1;
+               c++;
+             }
+          }
+          if(f==1)
+         printf("key found %d times\n",c);
+         else
+            printf("key not found\n");
+
+ }

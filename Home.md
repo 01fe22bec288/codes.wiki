@@ -325,7 +325,7 @@ else
 
 {
 
-    printf("%d %d ",f1,f2);
+printf("%d %d ",f1,f2);
 
 i=3;
 
@@ -395,5 +395,222 @@ printf("the number is not palindrome");
 
 }
 
+11.Find the sum of harmonic progression
+
+#include <stdio.h>
+
+#include <string.h>
+
+#include <math.h>
+
+#include <stdlib.h>
 
 
+
+ main() {
+
+int n;
+
+     scanf("%d",&n);
+
+     void harmonic(int n);
+
+     if(n>0)
+
+     {
+
+         harmonic(n);
+
+     }
+
+     else
+
+     {
+
+         printf("Invalid input");
+
+     }
+
+}
+
+void harmonic(int n)
+
+{
+
+    double i;
+
+    double sum=0;
+
+    for(i=1;i<=n;i++);
+
+    {
+        sum=sum+(1/i);
+
+
+    }
+
+    printf("Harmonic progression is %lf",sum);
+
+}
+
+12.Read the elements of array
+
+#include<stdio.h>
+
+void read_print(int n)
+
+{
+
+    int x[n];
+
+    int i;
+
+    printf("enter the element of array\n");
+
+    for(i=0;i<n;i++)
+
+        scanf("%d",&x[i]);
+
+    for(i=0;i<n;i++)
+
+        printf("%d",x[i]);
+
+}
+
+int main()
+
+{
+
+    int n,i;
+
+    int x[i];
+
+    printf("enter the limit\n");
+
+    scanf("%d",x[i]);
+
+    read_print(n);
+
+    return 0;
+
+}
+
+13.Print the prime numbers in an array
+
+#include<stdio.h>
+
+int a[50],i;
+
+main()
+
+{
+
+   int n;
+
+   void read_array(int n);
+
+   void display_array(int n);
+
+  void prime_array(int n);
+
+   printf("enter how many elements\n");
+
+   scanf("%d",&n);
+
+   if(n>=1 && n<=50)
+
+   {
+
+       read_array(n);
+
+       display_array(n);
+
+       prime_array(n);
+
+   }
+
+   else
+
+   {
+
+       printf("max you can enter 50 elements\n");
+
+   }
+
+
+
+ }
+
+
+ void read_array(int n)
+ 
+{
+
+     for(i=0;i<n;i++)
+
+      {
+
+      scanf("%d",&a[i]);
+
+      }
+
+ }
+
+
+
+void display_array(int n)
+
+{
+
+int j;
+
+     printf("the elements in the array are\n");
+
+    for(i=0;i<n;i++)
+
+     {
+
+      printf("%d ",a[i]);
+
+     }
+
+}
+
+
+void prime_array(int n)
+
+{
+
+int j,prime;
+
+printf("the prime elements are\n");
+
+      for(i=0;i<n;i++)
+
+      {
+
+      prime=1;
+
+        for(j=2;j<=a[i]/2;j++)
+
+         {
+
+            if(a[i]%j==0)
+
+            {
+
+            prime=0;
+
+            break;
+
+            }
+
+      }
+
+      if(prime==1)
+
+      printf("%d ",a[i]);
+
+}
+
+}

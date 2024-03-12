@@ -2082,3 +2082,309 @@ void display(int top)
     }
 
 }
+
+22.
+#include <stdio.h>
+
+// Function to calculate the discount percentage based on purchase amount
+float getDiscount(float amount, char type) {
+    if (type == 'T') {
+        if (amount <= 1000)
+        {
+            return 0;
+        }
+        else if (amount <= 10000)
+        {
+            return 7;
+        }
+        else
+        {
+            return 9;
+        }
+    }
+    else
+    {
+        if (amount <= 5000)
+            {
+            return 3;
+        }
+        else if (amount <= 10000)
+            {
+            return 8;
+            }
+        else
+         {
+            return 15;
+        }
+    }
+}
+
+int main()
+{
+    char type; // Type of item (T - Toys, C - Clothes)
+    int age; // Age group in years
+    float amount; // Purchase amount
+    float discount; // Discount percentage
+    float totalBill; // Total bill to be paid by the customer
+
+    // Input
+    printf("Enter type of item (T - Toys, C - Clothes): ");
+    scanf("%c", &type);
+    printf("Enter age group in years: ");
+    scanf("%d", &age);
+    printf("Enter purchase amount: ");
+    scanf("%f", &amount);
+
+    // Processing
+    discount = getDiscount(amount, type);
+    totalBill = amount - (amount * discount / 100);
+
+    // Output
+    printf("Discount: %.2f%%\n", discount);
+    printf("Total bill to be paid: Rs. %.2f\n", totalBill);
+
+    return 0;
+}
+
+23.
+// c program for computing total bill for beverages
+/*
+
+#include<stdio.h>
+//function prototype
+float total_bill_amount(char type,int quality);
+int main()
+{
+    char type;
+    int quantity;
+    float total_bill;
+    printf("Enter type of beverages(in upper case) and quantity\n");
+    printf("B-Badam milk\n C-chocolate milk\n S-strawberry milk\n M-Mango\n");
+    scanf("%c%d",&type,&quantity);
+    if(type=='B'||type=='C'||type=='S'||type=='M')
+    {
+        //function call
+        total_bill =total_bill_amount(type,quantity);
+        printf("Total bill %f\n",total_bill);
+    }
+    else
+        printf("Invalid input for type of beverages\n");
+        return 0;
+}
+// function definition
+float total_bill_amount(char type,int quantity)
+{
+
+    float bill;
+    switch(type)
+    {
+        case 'B':bill=25*quantity+1;
+        break;
+        case'C':bill=30*quantity+1;
+        break;
+        case'S':bill=50*quantity+1;
+        break;
+        case'M':bill=45*quantity+1;
+        break;
+    }
+    return (bill);
+}
+
+24.
+#include<stdio.h>
+// function prototype
+float area(float b,float h);
+// main function
+int main()
+{
+    float b,h,areal;
+    printf("Enter the base and height of the triangle\n");
+    scanf("%f%f",&b,&h);
+    // function call
+    areal=area(b,h);
+    printf("area is %0.2f\n",areal);
+    return 0;
+}//end of main
+// function definition
+float area(float b,float h)
+{
+    float area1;
+    area1=(0.5)*b*h;
+    return area1;
+}
+
+25.
+
+#include<stdio.h>
+#include<string.h>
+#include<stdlib.h>
+// structure members
+typedef struct computer
+{
+    char com_name[10],ram[10],storage[10];
+    int id;
+    float price;
+
+}C;
+
+// Acer 4 56 21546 34567.67  HP 5 8 5854 5797.6879 HP 3 76 56789 576890.7 lenvo  4 5 7687 4500.00 HP 4 67 12345 6789809.89
+void read_com(C *cptr,int n)
+{
+    int i;
+    printf("Enter company_name,ram,storage,id,price\n");
+    for(i=0;i<n;i++)
+    {
+        scanf("%s%s%s%d%f",cptr->com_name,cptr->ram,cptr->storage,&cptr->id,&cptr->price);
+        cptr++;
+    }
+}
+void display_com(C *cptr,int n)
+{
+    int i;
+    printf("company_name\tram\tstorage\tid\tprice\n");
+    for(i=0;i<n;i++)
+    {
+        printf("%s\t%s\t%s\t%d\t%0.2f\n",cptr->com_name,cptr->ram,cptr->storage,cptr->id,cptr->price);
+        cptr++;
+    }
+}
+void display_HP(C *cptr,int n)
+{
+    int i;
+    printf("The details of HP company details\n");
+    for(i=0;i<n;i++)
+    {
+        if(strcmp(cptr->com_name,"HP")==0)
+        {
+           printf("%s\t%s\t%s\t%d\t%0.2f\n",cptr->com_name,cptr->ram,cptr->storage,cptr->id,cptr->price);
+        }
+
+
+        cptr++;
+    }
+
+}
+
+int main()
+{
+    C *cptr;
+    int n;
+    printf("Enter the number of computers\n");
+    scanf("%d",&n);
+    cptr=(C*)malloc(n*sizeof(C));
+    read_com(cptr,n);
+    display_com(cptr,n);
+    display_HP(cptr,n);
+    free(cptr);
+    return 0;
+}
+
+26.
+#include <stdio.h>
+int main() {
+    int num, i;
+    printf("Enter a positive integer: ");
+    scanf("%d", &num);
+    printf("Factors of %d are: ", num);
+    for (i = 1; i <= num; ++i) {
+        if (num % i == 0) {
+            printf("%d ", i);
+        }
+    }
+    return 0;
+}
+
+27.
+#include <stdio.h>
+
+int main() {
+
+    double num;
+    printf("Enter a number: ");
+    scanf("%lf", &num);
+    if (num <= 0.0) {
+        if (num == 0.0)
+            printf("You entered 0.");
+        else
+            printf("You entered a negative number.");
+    } 
+    else
+        printf("You entered a positive number.");
+
+    return 0;
+}
+
+28.
+#include<stdio.h>
+int main()
+{
+ int n,sum=0,r,temp,c;
+ printf("Enter the number\n");
+ scanf("%d",&n);
+ temp=n;
+ while(n>0)
+ {
+   r=n%10;
+   c=r*r*r;
+   sum=sum+c;
+   n=n/10;
+ }
+ n=temp;
+ if(n==sum)
+ {
+  printf("Armstrong number\n");
+ }
+ else
+ {
+  printf("Not Armstrong\n");
+ }
+return 0;
+}
+
+29.
+include <stdio.h>
+int main() {
+    char c;
+    int lowercase_vowel, uppercase_vowel;
+    printf("Enter an alphabet: ");
+    scanf("%c", &c);
+
+    // evaluates to 1 if variable c is a lowercase vowel
+    lowercase_vowel = (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u');
+
+    // evaluates to 1 if variable c is a uppercase vowel
+    uppercase_vowel = (c == 'A' || c == 'E' || c == 'I' || c == 'O' || c == 'U');
+
+    // evaluates to 1 (true) if c is a vowel
+    if (lowercase_vowel || uppercase_vowel)
+        printf("%c is a vowel.", c);
+    else
+        printf("%c is a consonant.", c);
+    return 0;
+}
+
+30.
+#include<stdio.h>
+void swap(int *aptr,int *bptr)
+{
+    int temp;
+  temp=*aptr;
+  *aptr=*bptr ;
+  *bptr=temp;
+}
+
+
+int main()
+{
+ int a,b;
+ int *aptr,*bptr;
+ aptr=& a;
+ bptr=& b;
+ printf("address of the number is %x and %x\n",aptr,bptr);
+ printf("Enter a and b\n");
+ scanf("%d%d",aptr,bptr);
+ printf("before swaping the numbers are %d and %d\n",a,b);
+ swap(aptr,bptr);
+ printf("after swapping %d and %d\n",a,b);
+ return 0;
+}
